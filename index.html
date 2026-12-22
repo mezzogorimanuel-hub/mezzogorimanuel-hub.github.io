@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blox Fruits Values</title>
+<style>
+body{background:#0f0f1a;color:white;font-family:Arial;text-align:center;padding:15px}
+h1{color:#00ff88}
+input{padding:10px;width:90%;border-radius:10px;border:none;margin-bottom:15px}
+table{width:100%;border-collapse:collapse;background:#1a1a2e;border-radius:10px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #333}
+th{background:#00ff88;color:black}
+</style>
+</head>
+<body>
+<h1>🍇 BLOX FRUITS VALUES</h1>
+<p>Aggiornato: 22 Dicembre 2026 - by mezzogorimanuel</p>
+<input id="cerca" placeholder="Cerca frutto... Es: Kitsune" onkeyup="filtra()">
+<table id="tabella">
+<tr><th>Frutto</th><th>Valore</th><th>Perm</th><th>Demand</th></tr>
+<tr><td>West Dragon</td><td>3.06B</td><td>6.12B</td><td>8/10</td></tr>
+<tr><td>East Dragon</td><td>2.55B</td><td>6.12B</td><td>8/10</td></tr>
+<tr><td>Kitsune</td><td>510M</td><td>4.77B</td><td>9/10</td></tr>
+<tr><td>Magnet</td><td>340M</td><td>4.05B</td><td>8/10</td></tr>
+<tr><td>Venom</td><td>100M</td><td>-</td><td>7/10</td></tr>
+<tr><td>Control</td><td>90M</td><td>4.77B</td><td>7/10</td></tr>
+<tr><td>Tiger</td><td>80M</td><td>3.24B</td><td>6/10</td></tr>
+<tr><td>Yeti</td><td>70M</td><td>3.24B</td><td>6/10</td></tr>
+<tr><td>Gas</td><td>60M</td><td>2.49B</td><td>10/10</td></tr>
+<tr><td>Dough</td><td>30M</td><td>2.37B</td><td>10/10</td></tr>
+<tr><td>Portal</td><td>10M</td><td>1.89B</td><td>10/10</td></tr>
+<tr><td>Buddha</td><td>10M</td><td>1.47B</td><td>10/10</td></tr>
+<tr><td>Shadow</td><td>8M</td><td>2.37B</td><td>8/10</td></tr>
+<tr><td>Blizzard</td><td>5M</td><td>2.2B</td><td>5/10</td></tr>
+<tr><td>Phoenix</td><td>2.75M</td><td>1.9B</td><td>3/10</td></tr>
+<tr><td>Magma</td><td>1.1M</td><td>930M</td><td>5/10</td></tr>
+<tr><td>Light</td><td>800K</td><td>750M</td><td>4/10</td></tr>
+<tr><td>Rocket</td><td>5K</td><td>11M</td><td>1/10</td></tr>
+</table>
+<script>
+function filtra(){
+let v=document.getElementById('cerca').value.toLowerCase();
+let righe=document.querySelectorAll('#tabella tr');
+righe.forEach((r,i)=>{ if(i==0) return; r.style.display=r.innerText.toLowerCase().includes(v)?'':'none'; });
+}
+</script>
+<p>Valori community, non ufficiali. Cambiano dopo ogni update.</p>
+</body>
+</html>

@@ -12,6 +12,8 @@ th,td{padding:10px;border-bottom:1px solid #333}
 th{background:#00ff88;color:black}
 button{padding:15px 30px;background:#00ff88;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px}
 .box{background:#1a1a2e;padding:15px;border-radius:15px;margin-top:20px}
+.modo{padding:10px 20px;background:#333;color:white;border:2px solid #00ff88}
+.modo.attivo{background:#00ff88;color:black}
 </style>
 </head>
 <body>
@@ -49,21 +51,79 @@ button{padding:15px 30px;background:#00ff88;border:none;border-radius:10px;font-
 </table>
 <div class="box">
 <h1>🧮 CALCOLATRICE TRADE - 4 VS 4</h1>
+<p>CALCOLA CON:</p>
+<button class="modo attivo" id="btnValore" onclick="setModo('valore')">VALORE</button>
+<button class="modo" id="btnPerm" onclick="setModo('perm')">PERM</button>
 <p>LA TUA OFFERTA - 4 FRUTTI:</p>
-<select id="tu1"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
-<select id="tu2"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
-<select id="tu3"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
-<select id="tu4"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
+<select id="tu1"></select>
+<select id="tu2"></select>
+<select id="tu3"></select>
+<select id="tu4"></select>
 <p>OFFERTA DELL'ALTRO - 4 FRUTTI:</p>
-<select id="lui1"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
-<select id="lui2"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
-<select id="lui3"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
-<select id="lui4"><option value="0">Niente</option><option value="2800000000">Dragon West - 2.8B</option><option value="2500000000">Dragon East - 2.5B</option><option value="580000000">Venom - 580M</option><option value="520000000">Kitsune - 520M</option><option value="490000000">Magnet - 490M</option><option value="320000000">Tiger - 320M</option><option value="285000000">Yeti - 285M</option><option value="270000000">Control - 270M</option><option value="150000000">Buddha - 150M</option><option value="135000000">Gas - 135M</option><option value="50000000">Lightning - 50M</option><option value="30000000">Dough - 30M</option><option value="28000000">T-Rex - 28M</option><option value="15000000">Spirit - 15M</option><option value="12000000">Pain - 12M</option><option value="10000000">Gravity - 10M</option><option value="9000000">Mammoth - 9M</option><option value="8000000">Portal - 8M</option><option value="4000000">Shadow - 4M</option><option value="2800000">Blizzard - 2.8M</option><option value="1000000">Sound - 1M</option><option value="1000000">Phoenix - 1M</option><option value="965000">Creation - 965K</option><option value="738000">Spider - 738K</option><option value="350000">Quake - 350K</option><option value="275000">Love - 275K</option></select>
+<select id="lui1"></select>
+<select id="lui2"></select>
+<select id="lui3"></select>
+<select id="lui4"></select>
 <br>
 <button onclick="calcola()">CALCOLA W / L</button>
 <h2 id="risultatoCalc"></h2>
 </div>
 <script>
+let modo='valore';
+let frutti=[
+["Dragon West",2800000000,12800000000],
+["Dragon East",2500000000,11300000000],
+["Venom",580000000,3500000000],
+["Kitsune",520000000,3800000000],
+["Magnet",490000000,2000000000],
+["Tiger",320000000,1700000000],
+["Yeti",285000000,1500000000],
+["Control",270000000,1300000000],
+["Buddha",150000000,1100000000],
+["Gas",135000000,865000000],
+["Lightning",50000000,800000000],
+["Dough",30000000,650000000],
+["T-Rex",28000000,650000000],
+["Spirit",15000000,580000000],
+["Pain",12000000,720000000],
+["Gravity",10000000,610000000],
+["Mammoth",9000000,580000000],
+["Portal",8000000,650000000],
+["Shadow",4000000,550000000],
+["Blizzard",2800000,500000000],
+["Sound",1000000,420000000],
+["Phoenix",1000000,450000000],
+["Creation",965000,360000000],
+["Spider",738000,340000000],
+["Quake",350000,290000000],
+["Love",275000,200000000]
+];
+function formatta(n){
+if(n>=1000000000) return (n/1000000000).toString().replace('.0','')+'B';
+if(n>=1000000) return (n/1000000).toString().replace('.0','')+'M';
+if(n>=1000) return (n/1000).toString().replace('.0','')+'K';
+return n;
+}
+function riempi(){
+let ids=['tu1','tu2','tu3','tu4','lui1','lui2','lui3','lui4'];
+ids.forEach(id=>{
+let s=document.getElementById(id);
+s.innerHTML='<option value="0">Niente</option>';
+frutti.forEach(f=>{
+let v = modo=='valore' ? f[1] : f[2];
+let label = modo=='valore' ? f[0]+' - '+formatta(f[1]) : f[0]+' - PERM '+formatta(f[2]);
+s.innerHTML += '<option value="'+v+'">'+label+'</option>';
+});
+});
+}
+function setModo(m){
+modo=m;
+document.getElementById('btnValore').className='modo'+(m=='valore'?' attivo':'');
+document.getElementById('btnPerm').className='modo'+(m=='perm'?' attivo':'');
+riempi();
+document.getElementById('risultatoCalc').innerText='';
+}
+riempi();
 function filtra(){
 let v=document.getElementById('cerca').value.toLowerCase();
 let righe=document.querySelectorAll('#tabella tr');
@@ -74,8 +134,8 @@ let tu = Number(document.getElementById('tu1').value) + Number(document.getEleme
 let lui = Number(document.getElementById('lui1').value) + Number(document.getElementById('lui2').value) + Number(document.getElementById('lui3').value) + Number(document.getElementById('lui4').value);
 let r = document.getElementById('risultatoCalc');
 if(tu==0 || lui==0){ r.innerText="Scegli almeno 1 frutto per parte"; return; }
-if(tu > lui) r.innerText = "❌ L - PERDI! Tu: " + tu + " / Lui: " + lui;
-else if(tu < lui) r.innerText = "✅ W - VINCI! Tu: " + tu + " / Lui: " + lui;
+if(tu > lui) r.innerText = "❌ L - PERDI! Tu: " + formatta(tu) + " / Lui: " + formatta(lui);
+else if(tu < lui) r.innerText = "✅ W - VINCI! Tu: " + formatta(tu) + " / Lui: " + formatta(lui);
 else r.innerText = "⚖️ FAIR - Pari!";
 }
 </script>

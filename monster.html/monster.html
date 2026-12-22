@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONSTER ISLAND</title>
+<style>
+body{background:#0f0f1a;color:white;font-family:Arial;text-align:center;padding:15px}
+h1{color:#ffcc00}
+.box{background:#1a1a2e;padding:20px;border-radius:20px;margin:10px}
+.mostro{font-size:80px}
+button{padding:15px 20px;margin:5px;border:none;border-radius:12px;font-size:17px;font-weight:bold;background:#00ff88}
+button.breed{background:#ff00cc;color:white}
+button.battle{background:#ff3300;color:white}
+button.shop{background:#ffcc00}
+</style>
+</head>
+<body>
+<h1>🌋 MONSTER ISLAND</h1>
+<p>💰 Monete: <span id="monete">100</span> | ⭐ Livello: <span id="livello">1</span> | 🏆 Vittorie: <span id="vittorie">0</span></p>
+<div id="start" class="box">
+<h2>Scegli il tuo primo mostro:</h2>
+<button onclick="scegli('Blazelet','🔥🐉',40)">🔥 Blazelet - Fuoco</button><br>
+<button onclick="scegli('Florapuff','🌿🐻',40)">🌿 Florapuff - Natura</button><br>
+<button onclick="scegli('Volti','⚡🐺',40)">⚡ Volti - Elettrico</button>
+</div>
+<div id="gioco" class="box" style="display:none">
+<h2>Il tuo mostro</h2>
+<div class="mostro" id="mioEmoji"></div>
+<h2 id="mioNome"></h2>
+<p>❤️ Vita: <span id="mioHP"></span> | ⚔️ Forza: <span id="mioForza"></span></p>
+<button class="battle" onclick="battaglia()">⚔️ BATTLE</button>
+<button class="breed" onclick="breed()">💜 BREED - 50 monete</button>
+<button class="shop" onclick="cura()">💚 CURA - 20 monete</button>
+<h3 id="msg">Benvenuto su Monster Island!</h3>
+</div>
+<div class="box">
+<h3>🎒 La tua squadra:</h3>
+<p id="squadra">Nessuno ancora</p>
+<h3>🥚 Uova:</h3>
+<p id="uova">Nessun uovo</p>
+</div>
+<script>
+let mioNome="", mioEmoji="", mioHP=100, mioForza=20;
+let monete=100, livello=1, vittorie=0;
+let squadra=[], uova=[];
+let nemici=[['Goblin','👺',60],['Slime','🟢',50],['Lupo Oscuro','🐺',80],['Drago Boss','🐉',120],['Golem','🪨',100]];
+function scegli(n,e,f){
+mioNome=n; mioEmoji=e; mioForza=f; mioHP=100;
+document.getElementById('start').style.display='none';
+document.getElementById('gioco').style.display='block';
+squadra.push(e+" "+n); aggiorna();
+}
+function aggiorna(){
+document.getElementById('monete').innerText=monete;
+document.getElementById('livello').innerText=livello;
+document.getElementById('vittorie').innerText=vittorie;
+document.getElementById('mioNome').innerText=mioNome;
+document.getElementById('mioEmoji').innerText=mioEmoji;
+document.getElementById('mioHP').innerText=mioHP;
+document.getElementById('mioForza').innerText=mioForza;
+document.getElementById('squadra').innerText=squadra.join(' - ');
+document.getElementById('uova').innerText=uova.length>0 ? uova.join(' - ') : 'Nessun uovo';
+}
+function battaglia(){
+let nem=nemici[Math.floor(Math.random()*nemici.length)];
+let dannoMio=Math.floor(Math.random()*mioForza)+10;
+let dannoNem=Math.floor(Math.random()*20)+5;
+if(dannoMio>dannoNem){
+let premio=30+Math.floor(Math.random()*30);
+monete+=premio; vittorie++; livello++; mioForza+=5;
+document.getElementById('msg').innerText="🎉 HAI VINTO contro "+nem[1]+" "+nem[0]+"! +"+premio+" monete! Ora sei Lv "+livello;
+} else {
+mioHP-=dannoNem;
+document.getElementById('msg').innerText="😢 Hai perso contro "+nem[1]+" "+nem[0]+". Ti ha fatto "+dannoNem+" danno.";
+if(mioHP<=0){ mioHP=100; document.getElementById('msg').innerText="Il tuo mostro è svenuto! Si è curato da solo."; }
+}
+aggiorna();
+}
+function breed(){
+if(monete<50){ document.getElementById('msg').innerText="Non hai abbastanza monete! Fai BATTLE per guadagnarle."; return; }
+monete-=50;
+let nuovi=[['Pyro','🔥🦁'],['Aqua','💧🐳'],['Terra','🌍🐢'],['Ghosty','👻🐱'],['Thunder','⚡🦅']];
+let n=nuovi[Math.floor(Math.random()*nuovi.length)];
+uova.push("🥚 "+n[0]); squadra.push(n[1]+" "+n[0]);
+document.getElementById('msg').innerText="💜 BREED RIUSCITO! È nato "+n[1]+" "+n[0]+"! L'hai aggiunto alla squadra!";
+aggiorna();
+}
+function cura(){
+if(monete<20){ document.getElementById('msg').innerText="Non hai monete per curarti!"; return; }
+monete-=20; mioHP=100;
+document.getElementById('msg').innerText="💚 Mostro curato al 100%!";
+aggiorna();
+}
+</script>
+</body>
+</html>
